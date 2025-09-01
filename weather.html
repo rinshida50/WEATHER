@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+
+
+</head>
+
+
+      
+
+<body style="background:url('https://assamtribune.com/h-upload/2022/03/01/1330873-clouds-weather.webp') no-repeat center center/cover; min-height:100vh;">
+
+  <div class="d-flex align-items-center justify-content-center min-vh-100">
+    <div style="background: linear-gradient(#d7dbdc, #a4bfc3); border-radius:20px; padding:30px; color:white; text-align:center; width:500px; box-shadow:0px 8px 20px rgba(0,0,0,0.2);">
+      
+      <div id="bg" class="d-flex justify-content-center align-items-center flex-column">
+        <h1 class="text-primary">Weather</h1>
+        
+        <div class="d-flex align-items-center justify-content-center mt-5">
+          <input id="place" type="text" class="form-control" placeholder="Enter city">
+          <button onclick="check()" class="btn btn-primary ms-3">Check</button>
+        </div>
+        <div id="display" class="mt-5" style="background-color: #a27805;"></div>
+
+        <h1 style="font-size:60px; font-weight:bold;"></h1>
+        <img style="width: 100px;" src="./images/cloudy.png" alt="">
+      </div>
+
+      <div class="row text-center" style="margin-top:20px;">
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+         <img style="width: 30px;" src="./images/sun.png" alt="">
+        <p class="text-dark">Tue</p>
+      </div>
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+        <img style="width: 30px;" src="./images/weather.png" alt="">
+        <p class="text-dark">Wed</p>
+      </div>
+
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+        <img style="width: 30px;" src="./images/rain.png" alt="">
+         <p class="text-dark">Thu</p>
+      </div>
+
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+        <img style="width: 30px;" src="./images/rain (1).png" alt="">
+        <p class="text-dark">Fri</p>
+      </div>
+
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+        <img style="width: 30px;" src="./images/storm.png" alt="">
+        <p class="text-dark">Sat</p>
+      </div>
+
+      <div class="col" style="background:rgba(255,255,255,0.2); margin:5px; border-radius:15px; padding:10px;">
+        <div style="font-size:30px;"></div>
+        <img style="width: 30px;" src="./images/cloudy (1).png" alt="">        
+        <p class="text-dark">Sun</p>
+      </div>
+
+   </div>
+</div>
+    </div>
+        </div>
+  </div>
+
+
+
+</body>
+
+<script>
+
+  const check = async () => {
+  const cityName = document.getElementById('place').value;
+  const display = document.getElementById('display');
+
+  if (!cityName) {
+    display.innerHTML = `⚠️ Please enter a city name.`;
+    return;
+  }
+
+  try {
+    const result = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=5b4bee0ba241d092159faf007e166080&units=metric`);
+    const data = await result.json();
+
+    if (data.cod !== 200) {
+      display.innerHTML = ` City not found`;
+      return;
+    }
+
+    const icon = data.weather[0].icon;
+
+    display.innerHTML = `
+      <h3>📍 ${data.name}, ${data.sys.country}</h3>
+      <p>🌡️ Temperature: ${data.main.temp} °C</p>
+      <p>☁️ Weather: ${data.weather[0].description}</p>
+      <p>💨 Wind: ${data.wind.speed} m/s</p>
+      <img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="Weather icon">
+    `;
+  } catch (error) {
+    display.innerHTML = `⚠️ Error fetching data! Please try again`;
+  }
+};
+
+
+
+            
+     </script>
+
+</html>
+
+
+    
+
+
+
+   
